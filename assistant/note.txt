@@ -1,0 +1,4 @@
+Query Optimization Note:
+We used select_related('tone') when retrieving summaries along with their associated tone. 
+This method performs a SQL join and fetches related Tone objects in a single query,
+reducing the number of database hits and improving performance when accessing related data.

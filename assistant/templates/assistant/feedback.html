@@ -1,0 +1,43 @@
+{% extends "base.html" %}
+
+{% block content %}
+{% load static %}
+
+<div class="feedback-container">
+    <h2>We Value Your Feedback</h2>
+
+    {% if messages %}
+        {% for message in messages %}
+            <div class="alert {{ message.tags }}">{{ message }}</div>
+        {% endfor %}
+    {% endif %}
+
+    <form method="post" enctype="multipart/form-data" id="feedbackForm">
+        {% csrf_token %}
+        {{ form.non_field_errors }}
+        <div class="form-group">{{ form.name.label_tag }} {{ form.name }} {{ form.name.errors }}</div>
+        <div class="form-group">{{ form.email.label_tag }} {{ form.email }} {{ form.email.errors }}</div>
+        <div class="form-group">{{ form.rating.label_tag }} {{ form.rating }} {{ form.rating.errors }}
+            <small>{{ form.rating.help_text }}</small>
+        </div>
+        <div class="form-group">{{ form.comments.label_tag }} {{ form.comments }} {{ form.comments.errors }}</div>
+        <div class="form-group">{{ form.screenshot.label_tag }} {{ form.screenshot }} {{ form.screenshot.errors }}
+            <small>{{ form.screenshot.help_text }}</small>
+        </div>
+        <button type="submit" class="btn" id="submitBtn">Submit Feedback</button>
+    </form>
+</div>
+<script src="{% static 'assistant/js/feedback.js' %}"></script>
+
+<script>
+document.getElementById('feedbackForm').addEventListener('submit', function() {
+    const btn = document.getElementById('submitBtn');
+    btn.disabled = true;
+    btn.innerText = 'Submitting...';
+});
+
+setTimeout(() => {
+    document.querySelectorAll('.alert').forEach(el => el.style.display = 'none');
+}, 4500);
+</script>
+{% endblock %}

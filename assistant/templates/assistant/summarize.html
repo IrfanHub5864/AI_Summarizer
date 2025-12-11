@@ -1,0 +1,35 @@
+{% extends "base.html" %}
+{% load static %}
+
+{% block title %}Summarize{% endblock %}
+
+{% block content %}
+
+<!-- Hero Section -->
+<section class="hero">
+  <h2>Summarize Text with AI</h2>
+</section>
+
+<!-- Form Section -->
+<section class="form-area">
+  {% if error %}
+    <div class="error">{{ error }}</div>
+  {% endif %}
+
+  <form method="post" novalidate>
+    {% csrf_token %}
+    {{ form.as_p }}
+    <button type="submit" class="btn">Generate Summary</button>
+  </form>
+</section>
+
+<!-- Summaries Section -->
+<section class="summaries">
+  {% for summary in summaries %}
+    {% include "assistant/summary_card.html" %}
+  {% empty %}
+    <p>No summaries yet. Generate one above!</p>
+  {% endfor %}
+</section>
+
+{% endblock %}

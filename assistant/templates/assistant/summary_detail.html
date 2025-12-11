@@ -1,0 +1,21 @@
+{% extends "base.html" %}
+{% block title %}Summary {{ summary.pk }}{% endblock %}
+{% block content %}
+  <h2>Summary Detail</h2>
+
+  <article class="summary-detail">
+    <h3>Tone: {{ summary.get_tone_display }} • {{ summary.created_at }}</h3>
+
+    <section class="orig">
+      <h4>Original Text</h4>
+      <p>{{ summary.original_text|linebreaks }}</p>
+    </section>
+
+    <section class="summ">
+      <h4>AI Summary</h4>
+      <div class="summary-box">{{ summary.summary_text|linebreaks }}</div>
+    </section>
+
+    <p><a href="{% url 'assistant:history' %}">Back to history</a></p>
+  </article>
+{% endblock %}

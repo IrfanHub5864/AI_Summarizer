@@ -1,0 +1,9 @@
+{% extends "base.html" %}
+
+{% block content %}
+<div class="thank-you-container">
+    <h2>Thank You!</h2>
+    <p>Your feedback has been submitted successfully.</p>
+    <a href="{% url 'assistant:feedback' %}" class="btn">Submit Another Feedback</a>
+</div>
+{% endblock %}

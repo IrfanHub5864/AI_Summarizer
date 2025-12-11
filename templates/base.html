@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>{% block title %}Assistant{% endblock %}</title>
+  {% load static %}
+  <link rel="stylesheet" href="{% static 'assistant/css/assistant.css' %}">
+</head>
+<body>
+
+  <!-- Banner -->
+  <div class="banner-container">
+    <img src="{% static 'assistant/img/banner.jpg' %}" class="banner" alt="Assistant Banner">
+  </div>
+
+  <!-- Navigation buttons below banner -->
+  <div class="nav-buttons wrap">
+    <a class="btn" href="{% url 'assistant:summarize' %}">Summarize</a>
+    <a class="btn" href="{% url 'assistant:history' %}">History</a>
+    <a class="btn feedback-btn" href="{% url 'assistant:feedback' %}">Feedback</a>
+  </div>
+
+  <main class="wrap">
+    {% block content %}{% endblock %}
+  </main>
+
+  <!-- Footer -->
+  <footer class="site-footer">
+    <div class="footer-box">© 2025 My Site</div>
+  </footer>
+
+</body>
+</html>

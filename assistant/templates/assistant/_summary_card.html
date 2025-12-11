@@ -1,0 +1,5 @@
+<article class="summary-card">
+  <h4>Summary #{{ summary.pk }} — {{ summary.get_tone_display }} — {{ summary.created_at|date:"Y-m-d H:i" }}</h4>
+  <p class="summary-snippet">{{ summary.summary_text|truncatewords:30 }}</p>
+  <p><a href="{% url 'assistant:summary_detail' summary.pk %}">View</a></p>
+</article>

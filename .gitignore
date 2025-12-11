@@ -1,0 +1,48 @@
+# Python
+__pycache__/
+*.pyc
+*.pyo
+*.pyd
+*.sqlite3
+*.log
+
+# Virtual environment
+venv/
+env/
+
+# Django specific
+db.sqlite3
+media/
+staticfiles/
+static/
+
+# Environment variables
+.env
+*.env
+
+# VSCode
+.vscode/
+
+# PyCharm
+.idea/
+
+# OS files
+.DS_Store
+
+# Migrations (Optional)
+# Uncomment below if you DON’T want migrations in git:
+# */migrations/*.py
+# !*/migrations/__init__.py
+
+# Byte-compiled / optimized files
+*.pyc
+*.pyo
+*.pyd
+
+# Backup files
+*.bak
+*.tmp
+
+# Cache folders
+*.cache/
+cache/

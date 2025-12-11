@@ -1,0 +1,21 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>AI Chat</title>
+</head>
+<body>
+    <h2>Ask the AI</h2>
+
+    <form method="post">
+        {% csrf_token %}
+        {{ form.as_p }}
+        <button type="submit">Submit</button>
+    </form>
+
+    {% if response %}
+        <hr>
+        <h3>AI Response:</h3>
+        <p>{{ response }}</p>
+    {% endif %}
+</body>
+</html>
