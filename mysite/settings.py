@@ -139,3 +139,8 @@ STATIC_ROOT = BASE_DIR / 'staticfiles'
 
 DEFAULT_AUTO_FIELD = 'django.db.models.BigAutoField'
 GEMINI_API_KEY = os.getenv("GEMINI_API_KEY")
+# settings.py
+LOGIN_URL = '/assistant/login/'
+LOGIN_REDIRECT_URL = '/assistant/dashboard/'
+LOGOUT_REDIRECT_URL = '/assistant/login/'
+LOGIN_URL = '/assistant/login/'

@@ -9,11 +9,48 @@ from google import genai
 from django.contrib import messages
 from .forms import FeedbackForm
 import os
+from django.contrib.auth.decorators import login_required
 
 
+# assistant/views.py
+from django.contrib.auth import login
+from django.contrib.auth.decorators import login_required
+from django.contrib.auth.forms import UserCreationForm
+from django.contrib.auth.views import LoginView, LogoutView
+
+# ----- Registration -----
+def register_view(request):
+    if request.method == "POST":
+        form = UserCreationForm(request.POST)
+        if form.is_valid():
+            user = form.save()
+            messages.success(request, "Registration successful! Please log in.")
+            return redirect("assistant:login")
+    else:
+        form = UserCreationForm()
+    return render(request, "assistant/register.html", {"form": form})
+
+# ----- Login -----
+class CustomLoginView(LoginView):
+    template_name = "assistant/login.html"
+
+# ----- Logout -----
+class CustomLogoutView(LogoutView):
+    next_page = "/assistant/login/"
+    http_method_names = ["get", "post", "head", "options"]
+    def dispatch(self, request, *args, **kwargs):
+        messages.success(request, "Logged out successfully!")
+        return super().dispatch(request, *args, **kwargs)
+# ----- Protected Dashboard -----
+@login_required
+def dashboard_view(request):
+    user = request.user
+    summaries = Summary.objects.filter(user=user)
+    messages.success(request, f"Welcome back, {user.username}!")
+    return render(request, "assistant/dashboard.html", {"summaries": summaries})
+@login_required
 def summarize_view(request):
     error = None
-
     api_key = os.getenv("GEMINI_API_KEY") or getattr(settings, "GEMINI_API_KEY", None)
     if not api_key:
         return render(request, "assistant/summarize.html", {
@@ -45,6 +82,7 @@ def summarize_view(request):
                 )
                 summary_text = response.text
                 summary_obj = Summary.objects.create(
+                    user=request.user if request.user.is_authenticated else None,
                     original_text=text,
                     summary_text=summary_text,
                     tone=tone_obj,

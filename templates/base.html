@@ -15,14 +15,50 @@
 
   <!-- Navigation buttons below banner -->
   <div class="nav-buttons wrap">
-    <a class="btn" href="{% url 'assistant:summarize' %}">Summarize</a>
+    <!--<a class="btn" href="{% url 'assistant:summarize' %}">Summarize</a>
     <a class="btn" href="{% url 'assistant:history' %}">History</a>
-    <a class="btn feedback-btn" href="{% url 'assistant:feedback' %}">Feedback</a>
+    <a class="btn feedback-btn" href="{% url 'assistant:feedback' %}">Feedback</a>-->
+    {% if user.is_authenticated %}
+      <a class="btn" href="{% url 'assistant:summarize' %}">Summarize</a>
+      <a class="btn" href="{% url 'assistant:dashboard' %}">Dashboard</a>
+      <form action="{% url 'assistant:logout' %}" method="post" style="display:inline;">
+        {% csrf_token %}
+        <button class="btn" type="submit">Logout</button>
+       </form>
+
+    {% else %}
+      <a class="btn" href="{% url 'assistant:login' %}">Login</a>
+      <a class="btn" href="{% url 'assistant:register' %}">Register</a>
+    {% endif %}
+
   </div>
 
   <main class="wrap">
     {% block content %}{% endblock %}
   </main>
+  <script>
+    // Auto-hide Django messages after 2 seconds
+    document.addEventListener("DOMContentLoaded", function () {
+        const messages = document.querySelectorAll('.alert-message');
+
+        messages.forEach((msg) => {
+            setTimeout(() => {
+                msg.style.opacity = "0";
+                msg.style.transition = "opacity 0.8s ease";
+                setTimeout(() => msg.remove(), 800);
+            }, 2000); // 2 seconds
+        });
+    });
+</script>
+{% if messages %}
+<div class="messages">
+    {% for message in messages %}
+        <div class="alert-message alert-{{ message.tags }}">
+            {{ message }}
+        </div>
+    {% endfor %}
+</div>
+{% endif %}
 
   <!-- Footer -->
   <footer class="site-footer">

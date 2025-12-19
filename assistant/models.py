@@ -1,5 +1,5 @@
 from django.db import models
-
+from django.contrib.auth.models import User
 class Tone(models.Model):
     name = models.CharField(max_length=50, unique=True)
 
@@ -8,6 +8,7 @@ class Tone(models.Model):
 
 
 class Summary(models.Model):
+    user = models.ForeignKey(User, on_delete=models.CASCADE, related_name='summaries', null=True, blank=True)
     original_text = models.TextField()
     summary_text = models.TextField()
     tone = models.ForeignKey(Tone, on_delete=models.SET_NULL, null=True, related_name='summaries')
