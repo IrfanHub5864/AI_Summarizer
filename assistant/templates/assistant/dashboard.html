@@ -1,0 +1,20 @@
+{% extends "base.html" %}
+{% block title %}Dashboard{% endblock %}
+{% load static %}
+{% block content %}
+<div class="form-area">
+  <h2>Welcome, {{ user.username }}</h2>
+  <h3>Your Summaries</h3>
+  {% if summaries %}
+    {% for summary in summaries %}
+      <div class="summary-card">
+        <h4>{{ summary.created_at|date:"Y-m-d H:i" }} — {{ summary.tone.name }}</h4>
+        <p class="summary-snippet">{{ summary.summary_text|truncatewords:50 }}</p>
+        <a href="{% url 'assistant:summary_detail' summary.pk %}">View</a>
+      </div>
+    {% endfor %}
+  {% else %}
+    <p>No summaries yet.</p>
+  {% endif %}
+</div>
+{% endblock %}
